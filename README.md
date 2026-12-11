@@ -4,7 +4,7 @@ RISC-V RV32I 명령어 37개를 처리하는 Multi-Cycle CPU를 SystemVerilog로
 
 - 기간: 2026.09 (반도체 설계 및 검증 교육, 4인 팀 프로젝트)
 - 보드 / 툴: Basys3 (Artix-7), Vivado, SystemVerilog, UVM
-- 담당: APB 인터페이스 (`apb_requester.sv`, `apb_ram.sv`, `apb_gpo.sv`, `apg_gpi.sv`)
+- 담당: APB 인터페이스 (`apb_requester.sv`, `apb_ram.sv`, `apb_gpo.sv`, `apb_gpi.sv`)
 
 | 구조 | 보드 동작 (누적합 결과를 LED로 출력) |
 |---|---|
