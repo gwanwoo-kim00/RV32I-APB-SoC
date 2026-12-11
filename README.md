@@ -3,8 +3,9 @@
 RISC-V RV32I 명령어 37개를 처리하는 Multi-Cycle CPU를 SystemVerilog로 설계하고, AMBA APB 버스로 RAM과 GPIO를 연결해 Basys3 보드에서 C 코드를 실행한 프로젝트입니다.
 
 - 기간: 2026.09 (반도체 설계 및 검증 교육, 4인 팀 프로젝트)
-- 보드 / 툴: Basys3 (Artix-7), Vivado, SystemVerilog, UVM
-- 담당: APB 인터페이스 (`apb_requester.sv`, `apb_ram.sv`, `apb_gpo.sv`, `apb_gpi.sv`)
+- 보드 / 툴: Basys3 (Artix-7), Vivado, SystemVerilog, UVM, VCS · Verdi
+- 담당: APB 인터페이스 (apb_requester.sv, apb_ram.sv, apb_gpo.sv, apb_gpi.sv)
+- 발표 자료: docs/RV32I-APB-SoC_presentation.pdf
 
 | 구조 | 보드 동작 (누적합 결과를 LED로 출력) |
 |---|---|
@@ -16,6 +17,7 @@ RISC-V RV32I 명령어 37개를 처리하는 Multi-Cycle CPU를 SystemVerilog로
 - Single-Cycle 구조에서 Load 명령의 경로가 100MHz를 만족하지 못해 Multi-Cycle로 바꾸고, WNS 1.16ns의 타이밍 여유 확보
 - AMBA APB Requester FSM (IDLE → SETUP → ACCESS)과 주소 디코딩으로 RAM, GPO, GPI 연결
 - 1부터 10까지 더하는 C 코드를 실행해 결과(55)를 GPO를 통해 보드 LED로 출력
+- UVM으로 R/I Type 명령어를 검증 (팀원 담당, 랜덤 명령어 300개 PASS, 커버리지 100%)
 
 ## 내가 맡은 부분: APB 인터페이스
 
