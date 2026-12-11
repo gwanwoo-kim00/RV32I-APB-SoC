@@ -4,8 +4,8 @@ RISC-V RV32I 명령어 37개를 처리하는 Multi-Cycle CPU를 SystemVerilog로
 
 - 기간: 2026.09 (반도체 설계 및 검증 교육, 4인 팀 프로젝트)
 - 보드 / 툴: Basys3 (Artix-7), Vivado, SystemVerilog, UVM, VCS · Verdi
-- 담당: APB 인터페이스 (apb_requester.sv, apb_ram.sv, apb_gpo.sv, apb_gpi.sv)
-- 발표 자료: docs/RV32I-APB-SoC_presentation.pdf
+- 담당: APB 인터페이스 (`apb_requester.sv`, `apb_ram.sv`, `apb_gpo.sv`, `apb_gpi.sv`)
+- 발표 자료: [docs/RV32I-APB-SoC_presentation.pdf](docs/RV32I-APB-SoC_presentation.pdf)
 
 | 구조 | 보드 동작 (누적합 결과를 LED로 출력) |
 |---|---|
@@ -41,12 +41,24 @@ Store/Load 요청에 따라 PSEL, PENABLE, PREADY가 SETUP → ACCESS 순서로 
 
 ![apb waveform](docs/apb_waveform.png)
 
+## UVM 명령어 검증 (팀원 담당)
+
+R/I Type 명령어를 랜덤으로 만들어 CPU에 넣고, 참조 모델과 레지스터 결과를 비교하는 UVM 환경입니다. 이 부분은 팀원이 맡았고, 코드는 이 저장소에 포함되어 있지 않습니다. 자세한 내용은 발표 자료 11~20쪽에 있습니다.
+
+<img src="docs/uvm_architecture.png" width="600">
+
+- sequence가 랜덤 명령어를 만들고, driver가 instruction ROM에 backdoor로 기록
+- monitor가 레지스터 writeback을 샘플링해 scoreboard(참조 모델 비교)와 coverage로 전달
+- 결과: PASS 300 / FAIL 0, 레지스터 비교 901건 불일치 0, 명령어 type × funct3 커버리지 100%
+
+<img src="docs/uvm_result.png" width="600">
+
 ## 폴더
 
 ```
 rtl/   CPU와 APB 설계 소스 (top: rv32i_top.sv), rom_code.mem은 실행할 프로그램
 tb/    top 테스트벤치
-docs/  구조도, 주소 맵, 파형, 보드 사진
+docs/  구조도, 주소 맵, 파형, 보드 사진, UVM 검증 결과, 발표 자료(PDF)
 ```
 
 ## 실행
